@@ -17,7 +17,3 @@
       assert(nanMax.length == 1);
       assert(nanMax[0] == "Max value must be numeric");
     }
-
-## Imports
-
-    let { Form, validateAll } = import("./form");

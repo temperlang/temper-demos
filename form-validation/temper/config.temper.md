@@ -5,6 +5,3 @@ programming languages.
 
     export let name = "temper-validation-demo";
     export let version = "0.0.1";
-
-    import("./form");
-    import("./test");

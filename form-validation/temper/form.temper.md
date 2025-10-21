@@ -5,10 +5,10 @@
 This represents arbitrary data for business needs. We might should find a more
 specific example that's still easy to imagine how it applies generally.
 
-    export class Form {
-      public minValue: Float64;
-      public maxValue: Float64;
-    }
+    export class Form(
+      public minValue: Float64,
+      public maxValue: Float64,
+    ) {}
 
 ## Validation
 
@@ -69,25 +69,27 @@ Map to strings rather than functions in case we want to use rule names as keys.
 We can cache different combinations here. This could potentially include
 specific subsets of fields.
 
-    let allRules = ruleMap.toList().map { (pair): Rule;; pair.value };
+    let allRules = ruleMap.toList().map { (pair): Rule => pair.value };
 
-    let minValueRules =
-      fieldRuleMap["minValue"].map { (name): Rule;; ruleMap[name] };
+    let minValueRules = fieldRuleMap["minValue"].map { (name): Rule =>
+      ruleMap[name] orelse panic()
+    };
 
-    let maxValueRules =
-      fieldRuleMap["maxValue"].map { (name): Rule;; ruleMap[name] };
+    let maxValueRules = fieldRuleMap["maxValue"].map { (name): Rule =>
+      ruleMap[name] orelse panic()
+    };
 
 ## Internal Rule Implementation
 
 Here's where we actually implement individual rules.
 
-    let minNumeric = validateNumeric("Min value") { (form);; form.minValue };
-    let minNonNegative = validateLowerLimit("Min value", 0.0) { (form);;
+    let minNumeric = validateNumeric("Min value") { form => form.minValue };
+    let minNonNegative = validateLowerLimit("Min value", 0.0) { form =>
       form.minValue
     };
 
-    let maxNumeric = validateNumeric("Max value") { (form);; form.maxValue };
-    let maxNonNegative = validateLowerLimit("Max value", 0.0) { (form);;
+    let maxNumeric = validateNumeric("Max value") { form => form.maxValue };
+    let maxNonNegative = validateLowerLimit("Max value", 0.0) { form =>
       form.maxValue
     };
 
